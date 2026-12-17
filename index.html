@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAONAIS | Manicure, Pedicure & Lifting en Jaén</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --rosa-palo: #e8c4c4;
+      --rosa-suave: #f7ecec;
+      --rosa-medio: #d8a3a3;
+      --rosa-intenso: #b87378;
+      --oscuro: #161113;
+      --oscuro-suave: #241c1f;
+      --blanco: #fffdfd;
+      --crema: #fcf7f6;
+      --dorado: #cfa46e;
+      --dorado-suave: #e9d2b0;
+      --texto: #2a2124;
+      --texto-suave: #6e5d61;
+      --borde: rgba(22, 17, 19, 0.08);
+      --sombra: 0 24px 60px rgba(22, 17, 19, 0.09);
+      --radio: 24px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--blanco);
+      color: var(--texto);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .logo, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.015em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1220px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-dark {
+      background: var(--oscuro);
+      color: var(--blanco);
+      box-shadow: 0 14px 28px rgba(22, 17, 19, 0.22);
+    }
+
+    .btn-dark:hover {
+      background: var(--rosa-intenso);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--oscuro);
+      border: 1.5px solid rgba(22, 17, 19, 0.28);
+    }
+
+    .btn-outline:hover {
+      background: var(--oscuro);
+      color: var(--blanco);
+      border-color: var(--oscuro);
+      transform: translateY(-3px);
+    }
+
+    .btn-rosa {
+      background: var(--rosa-palo);
+      color: var(--oscuro);
+    }
+
+    .btn-rosa:hover {
+      background: var(--blanco);
+      transform: translateY(-3px);
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: all 0.35s ease;
+    }
+
+    header.scrolled {
+      background: rgba(255, 253, 253, 0.92);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(22, 17, 19, 0.06);
+      padding: 13px 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--oscuro);
+      letter-spacing: 0.16em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .logo span {
+      color: var(--rosa-intenso);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:not(.btn)::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 1.5px;
+      background: var(--rosa-intenso);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:not(.btn):hover::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--oscuro);
+    }
+
+    /* Hero Editorial Sin Fotos */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 84px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(232, 196, 196, 0.65), transparent 46%),
+        radial-gradient(circle at 8% 82%, rgba(207, 164, 110, 0.2), transparent 40%),
+        var(--crema);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--oscuro);
+      color: var(--rosa-palo);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.1rem, 5.6vw, 5.2rem);
+      line-height: 1.01;
+      color: var(--oscuro);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      color: var(--rosa-intenso);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      font-size: 1.06rem;
+      color: var(--texto-suave);
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--borde);
+      padding-top: 24px;
+    }
+
+    .hero-stats strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      line-height: 1.1;
+      color: var(--oscuro);
+    }
+
+    .hero-stats span {
+      font-size: 0.84rem;
+      color: var(--texto-suave);
+    }
+
+    /* Arte Editorial en el Hero (reemplaza la foto) */
+    .hero-art {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .arch-card {
+      width: min(430px, 100%);
+      aspect-ratio: 4 / 5;
+      border-radius: 260px 260px 30px 30px;
+      background:
+        linear-gradient(160deg, #1b1416 0%, #2d2024 45%, #4a3137 100%);
+      border: 8px solid var(--blanco);
+      box-shadow: 0 36px 80px rgba(22, 17, 19, 0.22);
+      padding: 48px 34px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      color: var(--blanco);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arch-card::before {
+      content: '';
+      position: absolute;
+      inset: 16px;
+      border-radius: 240px 240px 20px 20px;
+      border: 1px solid rgba(232, 196, 196, 0.3);
+      pointer-events: none;
+    }
+
+    .arch-monogram {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 1.5px solid var(--dorado-suave);
+      background: radial-gradient(circle, rgba(232, 196, 196, 0.16), transparent 70%);
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.1rem;
+      font-weight: 700;
+      color: var(--rosa-palo);
+      letter-spacing: 0.06em;
+    }
+
+    .arch-card h3 {
+      font-size: 2.3rem;
+      color: var(--blanco);
+      line-height: 1.08;
+      margin-top: 14px;
+    }
+
+    .arch-card p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 280px;
+    }
+
+    .arch-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .arch-tags span {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      background: rgba(232, 196, 196, 0.14);
+      border: 1px solid rgba(232, 196, 196, 0.32);
+      color: var(--rosa-palo);
+    }
+
+    .float-badge {
+      position: absolute;
+      bottom: 26px;
+      left: -18px;
+      background: var(--blanco);
+      color: var(--oscuro);
+      padding: 16px 20px;
+      border-radius: 18px;
+      box-shadow: 0 20px 44px rgba(22, 17, 19, 0.14);
+      border: 1px solid rgba(22, 17, 19, 0.06);
+      max-width: 220px;
+    }
+
+    .float-badge small {
+      color: var(--rosa-intenso);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .float-badge strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-top: 3px;
+    }
+
+    /* Cinta Marquee */
+    .marquee {
+      background: var(--oscuro);
+      color: var(--rosa-palo);
+      padding: 16px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 48px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: marquee 24s linear infinite;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Secciones */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 60px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--rosa-intenso);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.4rem, 4vw, 3.5rem);
+      color: var(--oscuro);
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--texto-suave);
+    }
+
+    /* Servicios */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--crema);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      padding: 38px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .service-card.featured {
+      background: var(--oscuro);
+      color: var(--blanco);
+      border-color: var(--oscuro);
+      box-shadow: 0 28px 60px rgba(22, 17, 19, 0.22);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--sombra);
+    }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--rosa-intenso);
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .service-card.featured .service-num {
+      color: var(--rosa-palo);
+    }
+
+    .service-card h3 {
+      font-size: 2.15rem;
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .service-card p {
+      font-size: 0.94rem;
+      color: var(--texto-suave);
+      margin-bottom: 24px;
+    }
+
+    .service-card.featured p {
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .service-list {
+      list-style: none;
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+    }
+
+    .service-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(22, 17, 19, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-list li::before {
+      content: '✦';
+      color: var(--rosa-intenso);
+      font-size: 0.72rem;
+    }
+
+    .service-card.featured .service-list li {
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .service-card.featured .service-list li::before {
+      color: var(--rosa-palo);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--oscuro);
+    }
+
+    .service-card.featured .price {
+      color: var(--rosa-palo);
+    }
+
+    .price small {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--texto-suave);
+      margin-bottom: 4px;
+    }
+
+    .service-card.featured .price small {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Catálogo de Estilos / Tendencias (Sin fotos) */
+    .styles-section {
+      background: var(--oscuro);
+      color: var(--blanco);
+    }
+
+    .styles-section .section-head h2 {
+      color: var(--blanco);
+    }
+
+    .styles-section .section-head p {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .style-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(232, 196, 196, 0.18);
+      border-radius: 22px;
+      padding: 32px 26px;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .style-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--rosa-palo);
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .style-card h3 {
+      font-size: 1.75rem;
+      color: var(--rosa-palo);
+      margin-bottom: 8px;
+    }
+
+    .style-card p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    /* Proceso de Atención */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .step-card {
+      background: var(--crema);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      padding: 28px 24px;
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--rosa-medio);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+      color: var(--oscuro);
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+    }
+
+    /* Testimonios */
+    .testimonials {
+      background: var(--rosa-suave);
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .test-card {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      padding: 34px;
+      border: 1px solid rgba(22, 17, 19, 0.05);
+      box-shadow: var(--sombra);
+    }
+
+    .stars {
+      color: var(--dorado);
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .test-card p {
+      color: var(--texto-suave);
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .test-card strong {
+      color: var(--oscuro);
+      font-size: 0.92rem;
+    }
+
+    /* Reserva y Contacto */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 44px;
+      align-items: stretch;
+    }
+
+    .contact-panel {
+      background: var(--oscuro);
+      color: var(--blanco);
+      border-radius: var(--radio);
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-panel h3 {
+      font-size: 2.5rem;
+      color: var(--rosa-palo);
+      margin-bottom: 12px;
+    }
+
+    .info-list {
+      list-style: none;
+      margin: 28px 0;
+    }
+
+    .info-list li {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .info-list span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--rosa-palo);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .booking-form {
+      background: var(--crema);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      padding: 44px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--oscuro);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(22, 17, 19, 0.14);
+      background: var(--blanco);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--texto);
+      transition: border-color 0.25s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--rosa-intenso);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--oscuro-suave);
+      color: rgba(255, 255, 255, 0.72);
+      padding: 38px 0;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--rosa-palo);
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.16em;
+      font-size: 1.2rem;
+    }
+
+    /* Botón flotante WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 999;
+      background: #25d366;
+      color: #ffffff;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.38);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.25s ease;
+    }
+
+    .wa-float:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .services-grid,
+      .styles-grid,
+      .test-grid,
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .float-badge {
+        left: 10px;
+        bottom: 10px;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--blanco);
+        flex-direction: column;
+        padding: 26px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .process-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 72px 0;
+      }
+      .hero {
+        padding-top: 108px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="container nav">
+      <a href="#inicio" class="logo">PAO<span>NAIS</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#estilos">Estilos</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#contacto" class="btn btn-dark" style="padding: 10px 22px;">Reservar</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill gsap-hero">✦ Estudio de Belleza · Jaén, Linderos</span>
+        <h1 class="gsap-hero">Detalles que hablan de tu <em>elegancia</em></h1>
+        <p class="hero-desc gsap-hero">
+          En <strong>PAONAIS</strong> elevamos tu belleza natural con manicure de precisión, pedicure delicado y lifting de pestañas de larga duración en un ambiente femenino, moderno y acogedor.
+        </p>
+        <div class="hero-actions gsap-hero">
+          <a href="#contacto" class="btn btn-dark">Agendar por WhatsApp</a>
+          <a href="#servicios" class="btn btn-outline">Ver precios y servicios</a>
+        </div>
+        <div class="hero-stats gsap-hero">
+          <div>
+            <strong>S/ 50</strong>
+            <span>Pedicure profesional</span>
+          </div>
+          <div>
+            <strong>S/ 50</strong>
+            <span>Lifting de pestañas</span>
+          </div>
+          <div>
+            <strong>Linderos</strong>
+            <span>Jaén, Cajamarca</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art gsap-hero-art">
+        <div class="arch-card">
+          <div class="arch-monogram">P</div>
+          <div>
+            <h3>PAONAIS</h3>
+            <p>Manicure · Pedicure · Lifting de Pestañas</p>
+            <div class="arch-tags">
+              <span>Rosa Palo</span>
+              <span>Acabado Gloss</span>
+              <span>Arte 3D</span>
+            </div>
+          </div>
+          <small style="color: var(--dorado-suave); letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.72rem;">
+            Cel. 931 507 562
+          </small>
+        </div>
+
+        <div class="float-badge">
+          <small>Atención previa cita</small>
+          <strong>Resultados duraderos e higiene total</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cinta Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Manicure Profesional</span><span>✦</span>
+      <span>Pedicure S/ 50</span><span>✦</span>
+      <span>Lifting de Pestañas S/ 50</span><span>✦</span>
+      <span>Diseños en Relieve 3D</span><span>✦</span>
+      <span>Jaén · Linderos</span><span>✦</span>
+      <span>Manicure Profesional</span><span>✦</span>
+      <span>Pedicure S/ 50</span><span>✦</span>
+      <span>Lifting de Pestañas S/ 50</span><span>✦</span>
+      <span>Diseños en Relieve 3D</span><span>✦</span>
+      <span>Jaén · Linderos</span><span>✦</span>
+    </div>
+  </div>
+
+  <!-- Servicios -->
+  <section id="servicios">
+    <div class="container">
+      <div class="section-head gsap-fade">
+        <span class="eyebrow">Nuestros Servicios</span>
+        <h2>Tratamientos pensados para ti</h2>
+        <p>Trabajamos con técnica cuidadosa, productos de alta calidad y acabados que resaltan tu estilo personal.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card gsap-card">
+          <div>
+            <div class="service-num"><span>01</span><span>Manos</span></div>
+            <h3>Manicure</h3>
+            <p>Cuidado completo de manos y uñas con nivelación, esmaltado semipermanente y diseños personalizados.</p>
+            <ul class="service-list">
+              <li>Preparación y limpieza de cutícula</li>
+              <li>Tonos rosa palo, nude o personalizada</li>
+              <li>Brillo espejo de larga duración</li>
+            </ul>
+          </div>
+          <div class="price-row">
+            <div class="price"><small>Según diseño</small>Consultar</div>
+            <a href="https://wa.me/51931507562?text=Hola%20PAONAIS,%20quiero%20cotizar%20un%20Manicure." target="_blank" class="btn btn-outline">Cotizar</a>
+          </div>
+        </article>
+
+        <article class="service-card featured gsap-card">
+          <div>
+            <div class="service-num"><span>02</span><span>Favorito</span></div>
+            <h3>Pedicure</h3>
+            <p>Pies impecables con limpieza detallada, perfilado preciso y un acabado elegante que perdura.</p>
+            <ul class="service-list">
+              <li>Higiene y perfilado profesional</li>
+              <li>Esmaltado de excelente duración</li>
+              <li>Opciones en francesa o floral</li>
+            </ul>
+          </div>
+          <div class="price-row">
+            <div class="price"><small>Precio fijo</small>S/ 50</div>
+            <a href="https://wa.me/51931507562?text=Hola%20PAONAIS,%20deseo%20agendar%20Pedicure%20(S/%2050)." target="_blank" class="btn btn-rosa">Agendar</a>
+          </div>
+        </article>
+
+        <article class="service-card gsap-card">
+          <div>
+            <div class="service-num"><span>03</span><span>Mirada</span></div>
+            <h3>Lifting de Pestañas</h3>
+            <p>Realza tus pestañas naturales desde la raíz para una mirada más abierta, fresca y elegante sin extensiones.</p>
+            <ul class="service-list">
+              <li>Curvatura natural y definida</li>
+              <li>Ideal para el día a día</li>
+              <li>Duración prolongada</li>
+            </ul>
+          </div>
+          <div class="price-row">
+            <div class="price"><small>Precio fijo</small>S/ 50</div>
+            <a href="https://wa.me/51931507562?text=Hola%20PAONAIS,%20deseo%20agendar%20Lifting%20de%20Pesta%C3%B1as%20(S/%2050)." target="_blank" class="btn btn-outline">Agendar</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo de Estilos -->
+  <section class="styles-section" id="estilos">
+    <div class="container">
+      <div class="section-head gsap-fade">
+        <span class="eyebrow" style="color: var(--rosa-palo);">Paleta &amp; Tendencias</span>
+        <h2>Estilos más pedidos en PAONAIS</h2>
+        <p>Inspiración en los acabados que nuestras clientas eligen cada semana.</p>
+      </div>
+
+      <div class="styles-grid">
+        <article class="style-card gsap-card">
+          <div class="swatch-row">
+            <span class="swatch" style="background: #f3dada;"></span>
+            <span class="swatch" style="background: #e8c4c4;"></span>
+            <span class="swatch" style="background: #d8a3a3;"></span>
+          </div>
+          <h3>Rosa Palo Gloss</h3>
+          <p>Uñas limpias, luminosas y sofisticadas en tonos translúcidos que combinan con todo.</p>
+        </article>
+
+        <article class="style-card gsap-card">
+          <div class="swatch-row">
+            <span class="swatch" style="background: #ffffff;"></span>
+            <span class="swatch" style="background: #cfa46e;"></span>
+            <span class="swatch" style="background: #f6e7e7;"></span>
+          </div>
+          <h3>Francesa Moderna &amp; Oro</h3>
+          <p>Líneas finas blancas, pequeños corazones, mariposas doradas o detalles sutiles de pedrería.</p>
+        </article>
+
+        <article class="style-card gsap-card">
+          <div class="swatch-row">
+            <span class="swatch" style="background: #9f5a3c;"></span>
+            <span class="swatch" style="background: #e8c4c4;"></span>
+            <span class="swatch" style="background: #161113;"></span>
+          </div>
+          <h3>Arte 3D &amp; Carey</h3>
+          <p>Flores en relieve, efecto carey, animal print y lazos dorados para un look que no pasa desapercibido.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section id="proceso">
+    <div class="container">
+      <div class="section-head gsap-fade">
+        <span class="eyebrow">Cómo Trabajamos</span>
+        <h2>Tu experiencia paso a paso</h2>
+      </div>
+
+      <div class="process-grid">
+        <div class="step-card gsap-card">
+          <div class="step-num">01</div>
+          <h3>Elige tu servicio</h3>
+          <p>Manicure, pedicure (S/ 50) o lifting de pestañas (S/ 50).</p>
+        </div>
+        <div class="step-card gsap-card">
+          <div class="step-num">02</div>
+          <h3>Agenda por WhatsApp</h3>
+          <p>Coordinamos el día y la hora que mejor se adapte a ti.</p>
+        </div>
+        <div class="step-card gsap-card">
+          <div class="step-num">03</div>
+          <h3>Atención dedicada</h3>
+          <p>Higiene, calma y precisión en cada detalle de tu diseño.</p>
+        </div>
+        <div class="step-card gsap-card">
+          <div class="step-num">04</div>
+          <h3>Luce increíble</h3>
+          <p>Sales lista con un acabado duradero y elegante.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-head gsap-fade">
+        <span class="eyebrow">Testimonios</span>
+        <h2>Clientas felices en Jaén</h2>
+      </div>
+      <div class="test-grid">
+        <div class="test-card gsap-card">
+          <div class="stars">★★★★★</div>
+          <p>“El acabado rosa palo quedó precioso, súper prolijo y me duró semanas intacto.”</p>
+          <strong>— Valery G. · Jaén</strong>
+        </div>
+        <div class="test-card gsap-card">
+          <div class="stars">★★★★★</div>
+          <p>“Excelente atención en Linderos. El pedicure con diseño sutil por S/ 50 me encantó.”</p>
+          <strong>— Andrea R. · Linderos</strong>
+        </div>
+        <div class="test-card gsap-card">
+          <div class="stars">★★★★★</div>
+          <p>“Me hice el lifting de pestañas y se nota muchísimo la curvatura natural. Súper recomendado.”</p>
+          <strong>— Camila M. · Jaén</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto y Reserva -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section-head gsap-fade">
+        <span class="eyebrow">Reserva tu Cita</span>
+        <h2>Agenda directo por WhatsApp</h2>
+        <p>Completa tus datos y te redirigimos al instante a nuestro WhatsApp con tu solicitud lista.</p>
+      </div>
+
+      <div class="booking-grid">
+        <div class="contact-panel gsap-fade">
+          <div>
+            <h3>PAONAIS</h3>
+            <p style="color: rgba(255,255,255,0.75);">Estudio especializado en manicure, pedicure y lifting de pestañas.</p>
+            <ul class="info-list">
+              <li>
+                <span>Ubicación</span>
+                Jaén — Sector Linderos, Cajamarca
+              </li>
+              <li>
+                <span>Celular / WhatsApp</span>
+                <a href="https://wa.me/51931507562" target="_blank">+51 931 507 562</a>
+              </li>
+              <li>
+                <span>Modalidad</span>
+                Atención personalizada previa cita
+              </li>
+            </ul>
+          </div>
+          <a href="https://wa.me/51931507562?text=Hola%20PAONAIS,%20quisiera%20agendar%20una%20cita." target="_blank" class="btn btn-rosa">
+            Escribir ahora por WhatsApp
+          </a>
+        </div>
+
+        <form class="booking-form gsap-fade" id="bookingForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="nombre">Tu nombre</label>
+              <input type="text" id="nombre" placeholder="Ej. Sofía Pérez" required />
+            </div>
+            <div class="field">
+              <label for="servicio">Servicio</label>
+              <select id="servicio" required>
+                <option value="Manicure (Consultar diseño)">Manicure (Consultar diseño)</option>
+                <option value="Pedicure (S/ 50)">Pedicure (S/ 50)</option>
+                <option value="Lifting de Pestañas (S/ 50)">Lifting de Pestañas (S/ 50)</option>
+                <option value="Combo Pedicure + Lifting (S/ 100)">Pedicure + Lifting (S/ 100)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="fecha">Fecha deseada</label>
+              <input type="date" id="fecha" required />
+            </div>
+            <div class="field">
+              <label for="hora">Hora aproximada</label>
+              <input type="time" id="hora" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notas">Detalles adicionales (opcional)</label>
+            <textarea id="notas" rows="3" placeholder="Ej. Me gustaría un diseño en tono rosa palo..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-dark" style="width: 100%;">
+            Enviar reserva a WhatsApp (931 507 562)
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>PAONAIS</strong> · Jaén, Linderos · Cel: 931 507 562</p>
+      <p style="margin-top: 6px; font-size: 0.8rem;">© 2026 PAONAIS. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante WhatsApp -->
+  <a
+    href="https://wa.me/51931507562?text=Hola%20PAONAIS,%20quiero%20agendar%20una%20cita."
+    target="_blank"
+    class="wa-float"
+    aria-label="Reservar por WhatsApp"
+  >
+    WhatsApp
+  </a>
+
+  <script>
+    // Header scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Menú móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Reserva directa a WhatsApp
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const servicio = document.getElementById('servicio').value;
+      const fecha = document.getElementById('fecha').value;
+      const hora = document.getElementById('hora').value;
+      const notas = document.getElementById('notas').value.trim();
+
+      const mensaje =
+        `Hola PAONAIS, soy ${nombre}. Quisiera reservar:\n` +
+        `• Servicio: ${servicio}\n` +
+        `• Fecha: ${fecha}\n` +
+        `• Hora: ${hora}` +
+        (notas ? `\n• Detalles: ${notas}` : '');
+
+      window.open(`https://wa.me/51931507562?text=${encodeURIComponent(mensaje)}`, '_blank');
+    });
+
+    // Animaciones GSAP + ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('.gsap-hero', {
+      y: 36,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.12,
+      ease: 'power3.out'
+    });
+
+    gsap.from('.gsap-hero-art', {
+      scale: 0.92,
+      opacity: 0,
+      duration: 1.1,
+      delay: 0.18,
+      ease: 'power3.out'
+    });
+
+    gsap.to('.arch-card', {
+      y: -10,
+      duration: 3.2,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    gsap.utils.toArray('.gsap-fade').forEach(el => {
+      gsap.from(el, {
+        y: 34,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 86%',
+          once: true
+        }
+      });
+    });
+
+    gsap.utils.toArray('.services-grid, .styles-grid, .process-grid, .test-grid').forEach(grid => {
+      gsap.from(grid.querySelectorAll('.gsap-card'), {
+        y: 36,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.12,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: grid,
+          start: 'top 84%',
+          once: true
+        }
+      });
+    });
+  </script>
+</body>
+</html>
